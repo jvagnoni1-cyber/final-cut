@@ -4,7 +4,7 @@ import { avatarSVG, esc } from '/shared/art.js';
 
 const main = document.getElementById('main');
 let meta = null, net = null, S = null, room = JSON.parse(localStorage.getItem('fc:host') || 'null');
-let pin = sessionStorage.getItem('fc:pin') || '';
+let pin = (() => { try { return localStorage.getItem('fc:pin'); } catch { return null; } })() || '';
 const TWISTS = { DOUBLE_FEATURE: 'Double Feature', DIRECTORS_CUT: 'Director\'s Cut', SECOND_TAKE: 'Second Take', SILENT_FILM: 'Silent Film', PLOT_TWIST: 'Plot Twist' };
 const PHASE_LABEL = { LOBBY: 'Lobby — waiting for players', INTRO: 'Intro', ROUND_INTRO: 'Reel intro', TWIST: 'Twist!', DIRECTORS_PICK: 'Director choosing', QUESTION: 'Question live', REVEAL: 'Answer reveal', CHALLENGE_INTRO: 'Challenge intro', CHALLENGE: 'Challenge live', CHALLENGE_REVEAL: 'Challenge results', RESULTS: 'Cuts & standings', FINALE_INTRO: 'Finale intro', FINALE_QUESTION: 'Finale question', FINALE_REVEAL: 'Finale reveal', WINNER: 'Winner!' };
 
@@ -30,7 +30,7 @@ function pinGate() {
   main.append(h('section', { class: 'box', style: { maxWidth: '420px', margin: '40px auto' } }, h('h2', {}, 'TEACHER PIN'), inp, ' ', h('button', { class: 'b gold', onclick: async () => {
     const ok = await fetch('/api/pin', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ pin: inp.value }) }).then((r) => r.json());
     if (!ok.ok) return toast('Incorrect PIN');
-    pin = inp.value; sessionStorage.setItem('fc:pin', pin); room ? rejoin() : setup();
+    pin = inp.value; try { localStorage.setItem('fc:pin', pin); } catch { /* private window: ask again next time */ } room ? rejoin() : setup();
   } }, 'Unlock')));
 }
 

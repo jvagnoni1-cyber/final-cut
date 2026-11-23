@@ -3,7 +3,7 @@ import { h } from '/shared/net.js';
 import { esc } from '/shared/art.js';
 import * as SC from '/shared/scenes.js';
 
-let meta, all = [], issues = {}, cur = null, pin = sessionStorage.getItem('fc:pin') || '';
+let meta, all = [], issues = {}, cur = null, pin = (() => { try { return localStorage.getItem('fc:pin'); } catch { return null; } })() || '';
 const $ = (id) => document.getElementById(id);
 const api = async (url, opts = {}) => {
   const r = await fetch(url, { ...opts, headers: { 'content-type': 'application/json', 'x-teacher-pin': pin, ...(opts.headers || {}) } });
@@ -13,7 +13,7 @@ const api = async (url, opts = {}) => {
 const toast = (m) => { const t = h('div', { class: 'toast' }, m); document.body.append(t); setTimeout(() => t.remove(), 2800); };
 function askPin() {
   const p = prompt('Teacher PIN');
-  if (p) { pin = p; sessionStorage.setItem('fc:pin', p); load(); }
+  if (p) { pin = p; try { localStorage.setItem('fc:pin', p); } catch { /* private window: ask again next time */ } load(); }
 }
 
 const TYPE_HELP = {
