@@ -1,0 +1,16 @@
+import { createRequire } from 'node:module';
+const pw = createRequire('/opt/')('playwright');
+const OUT = process.argv[2];
+const b = await pw.chromium.launch(); const p = await b.newPage({ viewport: { width: 1400, height: 1000 } });
+const errs = []; p.on('pageerror', (e) => errs.push(e.message));
+await p.goto('http://localhost:3999/host/'); await p.waitForTimeout(800);
+await p.screenshot({ path: `${OUT}/host-setup.png` });
+await p.click('text=OPEN THE DOORS'); await p.waitForTimeout(800);
+await p.click('text=Add bots'); await p.waitForTimeout(600);
+await p.click('text=START THE FILM'); await p.waitForSelector('text=QUESTION', { timeout: 60000 }); await p.waitForTimeout(500);
+await p.screenshot({ path: `${OUT}/host-live.png` });
+const e = await b.newPage({ viewport: { width: 1400, height: 1000 } }); e.on('pageerror', (x) => errs.push('editor ' + x.message));
+await e.goto('http://localhost:3999/editor/'); await e.waitForTimeout(800);
+await e.click('table.q tbody tr:nth-child(60)'); await e.waitForTimeout(400);
+await e.screenshot({ path: `${OUT}/editor.png` });
+console.log('errors', errs); await b.close();

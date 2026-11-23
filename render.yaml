@@ -1,0 +1,16 @@
+# One-click hosting on Render (render.com → New → Blueprint → pick this repo).
+# Free plan: WebSockets work; the site sleeps after 15 min idle (first visit takes ~1 min to wake),
+# and question edits made in the editor reset when it restarts. The paid Starter plan with a disk keeps them.
+services:
+  - type: web
+    name: final-cut
+    runtime: node
+    plan: free
+    buildCommand: npm ci --omit=dev
+    startCommand: node server/index.js
+    healthCheckPath: /healthz
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: TEACHER_PIN
+        sync: false   # Render asks you to type a PIN when you deploy; students can't open the teacher pages without it

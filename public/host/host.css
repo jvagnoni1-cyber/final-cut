@@ -1,0 +1,42 @@
+body { background: #120607; color: var(--bone); font-family: var(--f-body); }
+a { color: var(--gold-hi); }
+header.bar { display: flex; align-items: center; gap: 16px; padding: 12px 20px; background: #1d0a0c; border-bottom: 3px solid var(--gold-lo); position: sticky; top: 0; z-index: 5; flex-wrap: wrap; }
+header.bar h1 { margin: 0; font-family: var(--f-title); color: var(--gold-hi); font-size: 30px; }
+header.bar nav { margin-left: auto; display: flex; gap: 14px; font-family: var(--f-cond); font-weight: 700; font-size: 18px; }
+main { max-width: 1280px; margin: 0 auto; padding: 18px; }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(330px, 1fr)); gap: 16px; }
+section.box { background: #1d0b0d; border: 2px solid #3a1a1d; border-radius: 8px; padding: 16px 18px; }
+section.box h2 { margin: 0 0 10px; font-family: var(--f-marquee); font-size: 17px; letter-spacing: 2px; color: var(--gold); }
+.hint { color: var(--bone-2); font-size: 14px; margin: 4px 0 10px; }
+label.row { display: flex; align-items: center; gap: 10px; padding: 5px 0; font-size: 16px; }
+label.row input[type="range"] { flex: 1; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chips label { display: inline-flex; gap: 6px; align-items: center; background: #2a1215; border: 2px solid #4a2226; padding: 6px 10px; border-radius: 6px; font-size: 15px; cursor: pointer; }
+.chips label:has(input:checked) { border-color: var(--gold); background: #3a2210; }
+select, input[type="number"], input[type="text"], input[type="password"], textarea { font: inherit; background: #fff8e8; color: #1a0c0e; border: 2px solid var(--gold-lo); border-radius: 5px; padding: 6px 8px; }
+.b { display: inline-block; text-decoration: none;  font-family: var(--f-cond); font-weight: 800; font-size: 18px; padding: 10px 16px; border-radius: 6px; border: 2px solid #1a0c0e; background: var(--bone); color: #1a0c0e; cursor: pointer; }
+.b.gold { background: var(--gold); }
+.b.red { background: var(--danger); color: #fff; }
+.b.ghost { background: transparent; color: var(--bone); border-color: var(--bone-2); }
+.b:disabled { opacity: .45; cursor: default; }
+.big { font-size: 26px; padding: 16px 26px; font-family: var(--f-marquee); }
+.controls { display: flex; flex-wrap: wrap; gap: 10px; }
+.live-head { display: flex; flex-wrap: wrap; gap: 24px; align-items: center; }
+.live-head .code { font-family: var(--f-marquee); font-size: 64px; color: var(--gold-hi); letter-spacing: 8px; line-height: 1; }
+.live-head img { width: 130px; height: 130px; background: var(--bone); border-radius: 6px; }
+.phase { font-family: var(--f-marquee); font-size: 22px; color: var(--bone); }
+.phase small { display: block; font-family: var(--f-cond); font-size: 18px; color: var(--sepia); }
+table.players { width: 100%; border-collapse: collapse; font-size: 16px; }
+table.players td, table.players th { padding: 6px 6px; border-bottom: 1px solid #3a1a1d; text-align: left; }
+table.players .mini { width: 34px; }
+table.players tr.off { opacity: .45; }
+.pill { font-family: var(--f-marquee); font-size: 11px; padding: 2px 6px; border-radius: 3px; }
+.pill.ghost { background: var(--ghost); color: #0d2a27; } .pill.risk { background: var(--danger); color: #fff; } .pill.bot { background: #555; color: #fff; }
+.qbox .opt { display: flex; gap: 10px; align-items: center; padding: 6px 8px; border-radius: 5px; background: #2a1215; margin: 4px 0; }
+.qbox .opt.right { background: #10340f; outline: 2px solid var(--ok); }
+.qbox .opt .n { margin-left: auto; font-family: var(--f-marquee); color: var(--gold-hi); }
+.toast { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); background: var(--bone); color: #1a0c0e; padding: 12px 20px; border-radius: 6px; font-weight: 700; z-index: 20; box-shadow: 0 10px 30px #000; }
+.warn { background: #3a2210; border-left: 6px solid var(--gold); padding: 8px 12px; margin: 8px 0; font-size: 15px; }
+.plan { display: flex; gap: 6px; flex-wrap: wrap; font-size: 14px; }
+.plan span { background: #2a1215; padding: 4px 8px; border-radius: 4px; }
+.plan span.now { background: var(--gold); color: #1a0c0e; }

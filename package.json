@@ -1,0 +1,33 @@
+{
+  "name": "final-cut",
+  "version": "1.0.0",
+  "description": "FINAL CUT: The Last Screening — a cinematic multiplayer Media Studies party game",
+  "main": "index.js",
+  "scripts": {
+    "test": "node --test --test-concurrency=1 test/game.test.mjs",
+    "start": "node server/index.js",
+    "dev": "node --watch server/index.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "dependencies": {
+    "@fontsource/barlow": "^5.3.0",
+    "@fontsource/barlow-condensed": "^5.3.0",
+    "@fontsource/bungee": "^5.3.0",
+    "@fontsource/bungee-shade": "^5.3.0",
+    "@fontsource/permanent-marker": "^5.3.0",
+    "@fontsource/special-elite": "^5.3.0",
+    "express": "^4.22.3",
+    "qrcode": "^1.5.4",
+    "socket.io": "^4.8.4"
+  },
+  "devDependencies": {
+    "esbuild": "^0.24.0",
+    "socket.io-client": "^4.8.4"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

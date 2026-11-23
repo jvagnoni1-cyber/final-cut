@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FINAL CUT — Projector</title>
+<link rel="stylesheet" href="/shared/base.css">
+<link rel="stylesheet" href="/display/display.css">
+</head>
+<body>
+<div id="viewport">
+  <div id="stage">
+    <div id="world"></div>
+    <div id="screen"></div>
+    <div id="content"></div>
+    <div id="cast"></div>
+    <div id="hud"></div>
+    <div id="fx"></div>
+    <div class="grain"></div>
+  </div>
+</div>
+<div id="start">
+  <form id="startForm">
+    <h1>FINAL CUT</h1>
+    <p>Projector screen. Put this on the big screen, then press <b>Roll film</b> to enable sound.</p>
+    <p><input id="code" maxlength="4" placeholder="CODE" autocomplete="off" aria-label="Room code"></p>
+    <button type="submit">Roll film ▶</button>
+    <div class="opts"><label><input type="checkbox" id="fs" checked> Full screen</label></div>
+    <p style="font-size:16px;opacity:.7">Shortcuts: F full screen · M mute · Space pause · S skip · E +15s (teacher link only)</p>
+  </form>
+</div>
+<script src="/socket.io/socket.io.js"></script>
+<script type="module" src="/display/display.js"></script>
+</body>
+</html>

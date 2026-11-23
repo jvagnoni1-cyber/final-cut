@@ -1,0 +1,41 @@
+import { createRequire } from 'node:module';
+import { io } from 'socket.io-client';
+import fs from 'node:fs';
+const require = createRequire('/opt/');
+let pw; try { pw = require('playwright'); } catch { pw = (await import('playwright')).default; }
+const OUT = process.argv[2] || 'shots'; fs.mkdirSync(OUT, { recursive: true });
+const BASE = 'http://localhost:3999';
+const level = process.argv[3] || 'y10';
+const host = io(BASE);
+const emit = (ev, d) => new Promise((r) => host.emit(ev, d, r));
+const { code } = await emit('host:create', { settings: { levels: [level], mode: 'short', timeScale: Number(process.argv[4] || 0.45), narration: false } });
+await emit('host:action', { action: 'bots', count: 11 });
+const browser = await pw.chromium.launch();
+const disp = await browser.newPage({ viewport: { width: 1920, height: 1080 } });
+const errs = [];
+disp.on('pageerror', (e) => errs.push('display: ' + e.message));
+disp.on('console', (m) => m.type() === 'error' && errs.push('display console: ' + m.text()));
+await disp.goto(`${BASE}/display/?room=${code}`);
+await disp.uncheck('#fs'); await disp.click('button[type=submit]');
+const phone = await browser.newPage({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 1 });
+phone.on('pageerror', (e) => errs.push('phone: ' + e.message));
+await phone.goto(`${BASE}/?room=${code}`);
+await phone.fill('input.name', 'Jordan'); await phone.click('button.cta');
+await phone.waitForTimeout(1200);
+await disp.screenshot({ path: `${OUT}/00-LOBBY-display.png` }); await phone.screenshot({ path: `${OUT}/00-LOBBY-phone.png` });
+const seen = new Set(); let n = 1; let done;
+const fin = new Promise((r) => (done = r));
+host.on('state', async (s) => {
+  const key = s.phase === 'CHALLENGE' || s.phase === 'CHALLENGE_REVEAL' || s.phase === 'CHALLENGE_INTRO' ? s.phase + ':' + (s.data.game?.id) : s.phase;
+  if (s.phase === 'WINNER') { setTimeout(async () => { await disp.screenshot({ path: `${OUT}/99-WINNER-display.png` }); await phone.screenshot({ path: `${OUT}/99-WINNER-phone.png` }); done(); }, 3500); return; }
+  if (seen.has(key)) return; seen.add(key);
+  const id = String(n++).padStart(2, '0');
+  const wait = { REVEAL: 2600, CHALLENGE_REVEAL: 2500, RESULTS: 3000, FINALE_REVEAL: 2600, INTRO: 2500 }[s.phase] ?? 1100;
+  setTimeout(async () => { try { await disp.screenshot({ path: `${OUT}/${id}-${key.replace(':', '-')}-display.png` }); await phone.screenshot({ path: `${OUT}/${id}-${key.replace(':', '-')}-phone.png` }); } catch {} }, wait);
+});
+await emit('host:action', { action: 'start' });
+const to = setTimeout(() => { console.log('TIMEOUT'); done(); }, 420000);
+await fin; clearTimeout(to);
+console.log('errors:', errs.length ? errs.join('\n') : 'none');
+console.log([...seen].join(' | '));
+await browser.close(); host.close(); process.exit(0);

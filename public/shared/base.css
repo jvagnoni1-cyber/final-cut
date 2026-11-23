@@ -1,0 +1,76 @@
+/* FINAL CUT — shared tokens, fonts and textures */
+@font-face { font-family: 'Bungee'; src: url('/fonts/bungee-latin-400-normal.woff2') format('woff2'); font-display: swap; }
+@font-face { font-family: 'Bungee Shade'; src: url('/fonts/bungee-shade-latin-400-normal.woff2') format('woff2'); font-display: swap; }
+@font-face { font-family: 'Special Elite'; src: url('/fonts/special-elite-latin-400-normal.woff2') format('woff2'); font-display: swap; }
+@font-face { font-family: 'Grease Pencil'; src: url('/fonts/permanent-marker-latin-400-normal.woff2') format('woff2'); font-display: swap; }
+@font-face { font-family: 'Barlow Condensed'; font-weight: 500; src: url('/fonts/barlow-condensed-latin-500-normal.woff2') format('woff2'); font-display: swap; }
+@font-face { font-family: 'Barlow Condensed'; font-weight: 700; src: url('/fonts/barlow-condensed-latin-700-normal.woff2') format('woff2'); font-display: swap; }
+@font-face { font-family: 'Barlow Condensed'; font-weight: 800; src: url('/fonts/barlow-condensed-latin-800-normal.woff2') format('woff2'); font-display: swap; }
+@font-face { font-family: 'Barlow'; font-weight: 400; src: url('/fonts/barlow-latin-400-normal.woff2') format('woff2'); font-display: swap; }
+@font-face { font-family: 'Barlow'; font-weight: 600; src: url('/fonts/barlow-latin-600-normal.woff2') format('woff2'); font-display: swap; }
+@font-face { font-family: 'Barlow'; font-weight: 700; src: url('/fonts/barlow-latin-700-normal.woff2') format('woff2'); font-display: swap; }
+
+:root {
+  --ink: #0d0607;
+  --ink-2: #1a0c0e;
+  --ink-3: #2a1417;
+  --velvet: #5a0f18;
+  --velvet-hi: #8c1c27;
+  --velvet-lo: #2e060b;
+  --gold: #e8b04b;
+  --gold-hi: #ffd98a;
+  --gold-lo: #8a6324;
+  --bone: #f3e6c8;
+  --bone-2: #d9c9a3;
+  --sepia: #a8875a;
+  --ghost: #7fe8d8;
+  --ghost-lo: #2c6f68;
+  --danger: #ff4a3d;
+  --ok: #8de36b;
+  --tungsten: #ffb347;
+  --f-marquee: 'Bungee', 'Arial Black', Impact, sans-serif;
+  --f-title: 'Bungee Shade', 'Bungee', Impact, sans-serif;
+  --f-type: 'Special Elite', 'Courier New', monospace;
+  --f-cond: 'Barlow Condensed', 'Arial Narrow', sans-serif;
+  --f-body: 'Barlow', system-ui, sans-serif;
+  --f-hand: 'Grease Pencil', 'Comic Sans MS', 'Marker Felt', cursive;
+  /* colour-blind-safe answer identities: colour + shape + letter */
+  --a: #e8b04b; --b: #4fb3e8; --c: #e86a8c; --d: #8de36b; --e: #b48cff; --f: #ff9a4d;
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body { background: var(--ink); color: var(--bone); font-family: var(--f-body); -webkit-font-smoothing: antialiased; }
+button { font: inherit; color: inherit; }
+.sr-only { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* film grain + flicker overlay, shared by every screen */
+.grain { position: fixed; inset: -50%; pointer-events: none; z-index: 9000; opacity: .09; mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  animation: grain .5s steps(4) infinite; }
+@keyframes grain { 0% { transform: translate(0, 0); } 25% { transform: translate(-5%, 3%); } 50% { transform: translate(4%, -4%); } 75% { transform: translate(-3%, -2%); } 100% { transform: translate(2%, 5%); } }
+.reduced-motion .grain, .low-spec .grain { animation: none; }
+
+/* avatar idle + blink + reactions (shared by display & controller) */
+.av { display: inline-block; position: relative; }
+.av svg { display: block; width: 100%; height: auto; overflow: visible; }
+.av .bob { animation: bob 2.6s ease-in-out infinite; transform-origin: 50% 100%; transform-box: fill-box; }
+.av .eyes { animation: blink 5s infinite; transform-origin: center; transform-box: fill-box; }
+.av.ghost svg { filter: drop-shadow(0 0 10px rgba(127,232,216,.6)); }
+.av.ghost .bob { animation: floaty 3.4s ease-in-out infinite; }
+.av.react-yes .bob { animation: hop .5s ease 2; }
+.av.react-no .bob { animation: shudder .45s linear 2; }
+.av.offline { opacity: .35; filter: grayscale(1); }
+@keyframes bob { 0%, 100% { transform: translateY(0) scaleY(1); } 50% { transform: translateY(-2px) scaleY(1.025); } }
+@keyframes floaty { 0%, 100% { transform: translateY(0) rotate(-2deg); } 50% { transform: translateY(-8px) rotate(2deg); } }
+@keyframes blink { 0%, 94%, 100% { transform: scaleY(1); } 96% { transform: scaleY(.08); } }
+@keyframes hop { 0%, 100% { transform: translateY(0); } 40% { transform: translateY(-18px) scale(1.06, .94); } }
+@keyframes shudder { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-4px) rotate(-3deg); } 75% { transform: translateX(4px) rotate(3deg); } }
+.reduced-motion .av .bob, .reduced-motion .av .eyes { animation: none !important; }
+/* clay / stop-motion material on every character (filter defs injected by art.js) */
+.av .bob { filter: url(#fc-clay); }
+.low-spec .av .bob { filter: none; }
+
+/* answer shape glyphs (never rely on colour alone) */
+.glyph { display: inline-grid; place-items: center; }
+.glyph svg { width: 100%; height: 100%; }

@@ -1,0 +1,161 @@
+<title>Final Cut Preview</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bungee&family=Barlow+Condensed:wght@600;800&family=Barlow:wght@400;600&display=swap">
+<style>
+/* Layout: a projection-booth control strip over two "screens" — the projector and a phone. Single dark look. */
+:root {
+  --bg: #0e0607; --panel: #1c0b0e; --line: #3d1a1f; --fg: #f3e6c8; --muted: #b9a98a;
+  --gold: #e8b04b; --gold-hi: #ffd98a; --red: #8c1c27; --ok: #8de36b;
+  --f-display: 'Bungee', 'Arial Black', Impact, sans-serif;
+  --f-cond: 'Barlow Condensed', 'Arial Narrow', sans-serif;
+  --f-body: 'Barlow', system-ui, sans-serif;
+  color-scheme: dark;
+}
+html, body { background: var(--bg); color: var(--fg); }
+body { font-family: var(--f-body); padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 14px 28px; }
+.wrap { max-width: 1500px; margin: 0 auto; display: grid; gap: 14px; }
+header { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; }
+h1 { margin: 0; font-family: var(--f-display); font-weight: 400; font-size: clamp(26px, 3.4vw, 40px); color: var(--gold-hi); letter-spacing: 1px; text-wrap: balance; }
+h1 small { display: block; font-family: var(--f-cond); font-weight: 600; font-size: 16px; color: var(--muted); letter-spacing: 3px; }
+.controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-left: auto; }
+label.ctl { display: grid; gap: 2px; font-family: var(--f-cond); font-weight: 600; font-size: 13px; color: var(--muted); letter-spacing: 1px; text-transform: uppercase; }
+select, button { font: inherit; border-radius: 6px; }
+select { font-family: var(--f-cond); font-weight: 600; font-size: 16px; background: var(--panel); color: var(--fg); border: 2px solid var(--line); padding: 6px 8px; }
+button { font-family: var(--f-cond); font-weight: 800; font-size: 17px; padding: 9px 16px; border: 2px solid #000; background: var(--fg); color: #1a0c0e; cursor: pointer; }
+button.go { background: var(--gold); font-family: var(--f-display); font-weight: 400; font-size: 17px; }
+button.ghost { background: transparent; color: var(--fg); border-color: var(--line); }
+button:disabled { opacity: .4; cursor: default; }
+button:focus-visible, select:focus-visible { outline: 3px solid var(--gold-hi); outline-offset: 2px; }
+.steps { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; font-family: var(--f-cond); font-weight: 600; font-size: 17px; }
+.steps li { background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 6px 12px; color: var(--muted); }
+.steps li b { font-family: var(--f-display); font-weight: 400; color: var(--gold); margin-right: 6px; }
+.steps li.done { color: var(--ok); border-color: #2f5a2a; }
+.status { font-family: var(--f-cond); font-weight: 800; font-size: 18px; color: var(--gold-hi); min-height: 1.3em; }
+.screens { display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr); gap: 18px; align-items: start; }
+.proj { position: relative; aspect-ratio: 16 / 9; max-width: 100%; background: #000; border: 3px solid var(--line); border-radius: 6px; overflow: hidden; }
+.proj iframe, .phone iframe { width: 100%; height: 100%; border: 0; display: block; background: #000; }
+.cap { font-family: var(--f-cond); font-weight: 600; font-size: 15px; color: var(--muted); margin: 6px 2px 0; }
+.laptop { position: relative; aspect-ratio: 16 / 10; max-width: 100%; background: #070203; border: 12px solid #24161a; border-bottom-width: 16px; border-radius: 14px 14px 6px 6px; overflow: hidden; box-shadow: 0 20px 50px rgba(0,0,0,.6); }
+.laptop iframe { position: absolute; left: 0; top: 0; width: 1280px !important; height: 800px !important; transform-origin: 0 0; }
+.base { height: 12px; margin: 0 -18px; background: linear-gradient(#3a2a2e, #1a1012); border-radius: 0 0 14px 14px; }
+.note { font-size: 15px; line-height: 1.5; color: var(--muted); max-width: 75ch; margin: 0; }
+.note b { color: var(--fg); }
+@media (max-width: 980px) { .screens { grid-template-columns: 1fr; } .controls { margin-left: 0; } }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+
+<div class="wrap">
+  <header>
+    <h1>FINAL CUT<small>THE LAST SCREENING · PREVIEW</small></h1>
+    <div class="controls">
+      <label class="ctl" for="level">Year level
+        <select id="level">
+          <option value="y9">Year 9</option><option value="y10" selected>Year 10</option><option value="y11g">Year 11 General</option><option value="y11a">Year 11 ATAR</option><option value="y12g">Year 12 General</option><option value="y12a">Year 12 ATAR</option>
+        </select></label>
+      <label class="ctl" for="mode">Length
+        <select id="mode"><option value="short" selected>Short (~12 min)</option><option value="standard">Standard (~20 min)</option></select></label>
+      <label class="ctl" for="bots">Other players
+        <select id="bots"><option>4</option><option selected>8</option><option>16</option><option>30</option></select></label>
+      <label class="ctl" for="speed">Speed
+        <select id="speed"><option value="1">Normal</option><option value="0.5">2× faster</option></select></label>
+      <button class="go" id="start" type="button">START THE FILM ▶</button>
+      <button id="pause" type="button" disabled>Pause</button>
+      <button id="skip" type="button" disabled>Skip</button>
+      <button class="ghost" id="restart" type="button">New game</button>
+    </div>
+  </header>
+
+  <ol class="steps" aria-label="How to play">
+    <li id="s1"><b>1</b>Press <em>Roll film</em> on the big screen (turns on sound)</li>
+    <li id="s2"><b>2</b>Type a name on the laptop and enter</li>
+    <li id="s3"><b>3</b>Press START THE FILM</li>
+  </ol>
+  <div class="status" id="status" role="status">Room open. Simulated classmates are in their seats.</div>
+
+  <div class="screens">
+    <div>
+      <div class="proj"><iframe id="display" title="Projector screen"></iframe></div>
+      <p class="cap">The projector screen: in class, this goes on the big screen.</p>
+    </div>
+    <div>
+      <div class="laptop"><iframe id="phonef" title="Student laptop"></iframe></div>
+      <div class="base" aria-hidden="true"></div>
+      <p class="cap">Your laptop: answer here with the mouse or keyboard (A–D, Enter, arrow keys). Everyone else is a simulated player.</p>
+    </div>
+  </div>
+
+  <p class="note"><b>This is a single-device preview.</b> The real game engine runs inside this page, with simulated classmates. In a classroom, the teacher puts the projector screen up and each student joins on their own laptop (phones and tablets work too). That needs the hosted version, which this preview can't do.</p>
+</div>
+
+<script>/*SERVER*/</script>
+<script>
+(function () {
+  var DISPLAY_DOC = "%%DISPLAY%%", PLAY_DOC = "%%PLAY%%";
+  var unwrap = function (s) { return s.split('%%ENDSCRIPT%%').join('</' + 'script'); };
+  var server = new FCServer.PreviewServer();
+  var FCP = window.FCP = { connect: function () { return server.connect(); }, code: null };
+  // Keys pressed anywhere on the preview (including the projector) go to the player's laptop,
+  // just as they would on a real laptop where the game is the whole screen.
+  FCP.forwardKey = function (e) {
+    var t = e.target; if (t && t.closest && t.closest('input, select, textarea')) return;
+    var w = document.getElementById('phonef').contentWindow; if (!w || !w.document || !w.document.body) return;
+    var ev = new w.KeyboardEvent('keydown', { key: e.key, shiftKey: e.shiftKey, bubbles: true, cancelable: true });
+    w.document.body.dispatchEvent(ev);
+    if (ev.defaultPrevented) e.preventDefault();
+  };
+  window.addEventListener('keydown', function (e) { if (!e.repeat) FCP.forwardKey(e); });
+  var $ = function (id) { return document.getElementById(id); };
+  var host = null, room = null, S = null;
+  var LABEL = { LOBBY: 'Waiting in the lobby', INTRO: 'The Projectionist is introducing the game', ROUND_INTRO: 'New reel', TWIST: 'Twist!', DIRECTORS_PICK: 'Director is choosing', QUESTION: 'Question: answer on the laptop', REVEAL: 'Answer reveal', CHALLENGE_INTRO: 'Minigame coming up', CHALLENGE: 'Minigame: play on the laptop', CHALLENGE_REVEAL: 'Minigame results', RESULTS: 'Cuts and standings', FINALE_INTRO: 'The Final Screening begins', FINALE_QUESTION: 'Finale: pick every answer that fits', FINALE_REVEAL: 'Racing for the exit', WINNER: 'Somebody escaped! Press New game to play again' };
+
+  function act(action, extra) { return new Promise(function (r) { host.emit('host:action', Object.assign({ action: action }, extra || {}), r); }); }
+
+  function newRoom() {
+    if (room) server.closeRoom(room.code);
+    var settings = { levels: [$('level').value], mode: $('mode').value, timeScale: Number($('speed').value) };
+    room = server.createRoom(settings);
+    FCP.code = room.code;
+    host = server.connect();
+    host.on('state', onState);
+    host.emit('host:join', { code: room.code, hostToken: room.hostToken }, function () {
+      act('bots', { count: Number($('bots').value) });
+    });
+    $('display').srcdoc = unwrap(DISPLAY_DOC);
+    $('phonef').srcdoc = unwrap(PLAY_DOC);
+    ['s1', 's2', 's3'].forEach(function (id) { $(id).classList.remove('done'); });
+    $('status').textContent = 'Room ' + room.code + ' is open. Simulated classmates are in their seats.';
+  }
+
+  function onState(s) {
+    S = s;
+    var running = s.phase !== 'LOBBY' && s.phase !== 'WINNER';
+    var humans = s.players.filter(function (p) { return !p.isBot; }).length;
+    $('s2').classList.toggle('done', humans > 0);
+    if (running) $('s3').classList.add('done');
+    $('start').disabled = running;
+    $('start').textContent = s.phase === 'WINNER' ? 'PLAY AGAIN ▶' : 'START THE FILM ▶';
+    $('pause').disabled = !running; $('skip').disabled = !running;
+    $('pause').textContent = s.paused ? 'Resume' : 'Pause';
+    $('status').textContent = (s.paused ? 'Paused · ' : '') + (s.rounds && running ? (s.phase.indexOf('FINALE') === 0 ? 'Finale · ' : 'Reel ' + Math.min(s.round, s.rounds) + ' of ' + s.rounds + ' · ') : '') + (LABEL[s.phase] || s.phase) + ' · ' + s.players.length + ' players';
+  }
+
+  // The laptop panel renders a real 1280×800 screen, scaled to fit.
+  function fitLaptop() { var box = document.querySelector('.laptop'); var f = $('phonef'); if (box && f) f.style.transform = 'scale(' + (box.clientWidth / 1280) + ')'; }
+  window.addEventListener('resize', fitLaptop); setTimeout(fitLaptop, 0); setInterval(fitLaptop, 1500);
+
+  // Step 1 ticks off once the projector has been started.
+  setInterval(function () {
+    try { if (!$('display').contentDocument.getElementById('start')) $('s1').classList.add('done'); } catch (e) {}
+  }, 700);
+
+  $('start').addEventListener('click', function () { act('start'); });
+  $('pause').addEventListener('click', function () { act(S && S.paused ? 'resume' : 'pause'); });
+  $('skip').addEventListener('click', function () { act('skip'); });
+  $('restart').addEventListener('click', newRoom);
+  $('level').addEventListener('change', function () { if (!S || S.phase === 'LOBBY' || S.phase === 'WINNER') newRoom(); });
+  $('mode').addEventListener('change', function () { if (!S || S.phase === 'LOBBY' || S.phase === 'WINNER') newRoom(); });
+  $('speed').addEventListener('change', function () { if (host) act('settings', { settings: { timeScale: Number($('speed').value) } }); });
+  newRoom();
+})();
+</script>
