@@ -57,7 +57,7 @@ function setup() {
       h('div', { style: { display: 'flex', gap: '14px', flexWrap: 'wrap', marginTop: '12px' } }, mode, timer),
       h('div', { style: { marginTop: '16px' } }, h('button', { class: 'b gold big', onclick: create }, 'OPEN THE DOORS ▶'))),
     h('div', { class: 'grid' },
-      h('section', { class: 'box' }, h('h2', {}, 'CONTENT BALANCE'), h('p', { class: 'hint' }, 'Relative weighting for trivia questions. Default 25 / 45 / 30.'), bal('trivia', 'Film trivia & history'), bal('knowledge', 'Media terminology & knowledge'), bal('applied', 'Applied decisions & analysis')),
+      h('section', { class: 'box' }, h('h2', {}, 'CONTENT BALANCE'), h('p', { class: 'hint' }, 'Relative weighting for trivia questions. Default 35 / 40 / 25.'), bal('trivia', 'Film trivia & history'), bal('knowledge', 'Media terminology & knowledge'), bal('applied', 'Applied decisions & analysis')),
       h('section', { class: 'box' }, h('h2', {}, 'MINIGAMES'), h('p', { class: 'hint' }, 'Untick any you don\'t want.'), games, h('h2', { style: { marginTop: '14px' } }, 'TWISTS'), twists),
       h('section', { class: 'box' }, h('h2', {}, 'CURRICULUM TOPICS'), h('p', { class: 'hint' }, 'Untick topics your class hasn\'t covered yet.'), topics),
       h('section', { class: 'box' }, h('h2', {}, 'STUDIED FILMS'), tog('restrictFilms', 'Only ask film-specific questions about films ticked below'), films),

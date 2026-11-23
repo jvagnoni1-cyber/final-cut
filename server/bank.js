@@ -24,7 +24,7 @@ export const TYPES = {
   sort: 'Genre Panic (two-bin sort)',
 };
 export const CATEGORIES = ['trivia', 'knowledge', 'application', 'analysis'];
-export const TOPICS = ['camera', 'editing', 'sound', 'mise-en-scene', 'lighting', 'genre', 'narrative', 'history', 'production', 'advertising', 'industry', 'documentary', 'music-video', 'representation', 'theory', 'media-language', 'auteur', 'scriptwriting', 'audience', 'news', 'persuasion'];
+export const TOPICS = ['camera', 'editing', 'sound', 'mise-en-scene', 'lighting', 'genre', 'narrative', 'history', 'production', 'advertising', 'industry', 'documentary', 'music-video', 'representation', 'theory', 'media-language', 'auteur', 'scriptwriting', 'audience', 'news', 'persuasion', 'pop-culture'];
 
 const FIELDS = ['id', 'type', 'level', 'topic', 'category', 'difficulty', 'prompt', 'choices', 'correct', 'explanation', 'film', 'media', 'status', 'source'];
 
@@ -187,7 +187,10 @@ export function eligible(bank, settings, type) {
   const levels = new Set(settings.levels);
   const maxYear = Math.max(...settings.levels.map(yearOf));
   // Questions about a studied film carry forward into every later year's games.
-  const inLevel = (q) => levels.has(q.level) || (STUDIED_YEAR.has(q.film) && STUDIED_YEAR.get(q.film) <= maxYear && yearOf(q.level) <= maxYear);
+  // General film & media trivia ("pop-culture") also carries forward into every later year.
+  const inLevel = (q) => levels.has(q.level)
+    || (STUDIED_YEAR.has(q.film) && STUDIED_YEAR.get(q.film) <= maxYear && yearOf(q.level) <= maxYear)
+    || (q.topic === 'pop-culture' && yearOf(q.level) <= maxYear);
   const off = new Set(settings.disabledTopics || []);
   const films = settings.restrictFilms ? new Set(settings.studiedFilms || []) : null;
   return bank.questions.filter((q) =>
@@ -221,9 +224,18 @@ export function draw(bank, settings, { type, used, recent, rng, progress = 0, to
   const fresh = pool.filter((q) => !recent.has(q.id));
   if (fresh.length >= 3) pool = fresh;
 
+  // Keep studied-film questions to a small share of picks so general knowledge dominates.
+  const onFilm = pool.filter((q) => STUDIED_YEAR.has(q.film));
+  if (onFilm.length && onFilm.length < pool.length && !topic) {
+    pool = rng() < (settings.studiedShare ?? 0.15) ? onFilm : pool.filter((q) => !STUDIED_YEAR.has(q.film));
+  }
+  // Give general film & media knowledge a guaranteed slice of the trivia questions.
+  const pop = pool.filter((q) => q.topic === 'pop-culture');
+  if (type === 'mcq' && !topic && pop.length && pop.length < pool.length && rng() < (settings.popShare ?? 0.3)) pool = pop;
+
   // Content balance (only meaningful for trivia mcq picks).
   if (type === 'mcq') {
-    const bal = settings.balance || { trivia: 25, knowledge: 45, applied: 30 };
+    const bal = settings.balance || { trivia: 35, knowledge: 40, applied: 25 };
     const weights = { trivia: bal.trivia, knowledge: bal.knowledge, application: bal.applied / 2, analysis: bal.applied / 2 };
     const byCat = {};
     for (const q of pool) (byCat[q.category] ??= []).push(q);

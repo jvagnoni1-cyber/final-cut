@@ -13,7 +13,7 @@ const BOT_NAMES = ['Reel Rita', 'Dolly Zoom', 'Key Grip', 'Best Boy', 'Foley Fre
 export const DEFAULT_SETTINGS = {
   levels: ['y9'], mode: 'standard', timerMultiplier: 1,
   disabledMinigames: [], disabledTwists: [], disabledTopics: [],
-  balance: { trivia: 25, knowledge: 45, applied: 30 },
+  balance: { trivia: 35, knowledge: 40, applied: 25 },
   restrictFilms: false, studiedFilms: [],
   intensity: 'full', reducedMotion: false, lowSpec: false,
   music: 0.6, sfx: 0.8, narration: false, subtitles: true,
@@ -32,7 +32,7 @@ export function sanitiseSettings(input = {}, base = DEFAULT_SETTINGS) {
   s.disabledTwists = Array.isArray(s.disabledTwists) ? s.disabledTwists.map(String) : [];
   s.disabledTopics = Array.isArray(s.disabledTopics) ? s.disabledTopics.map(String) : [];
   const b = s.balance || {};
-  s.balance = { trivia: clampN(b.trivia, 25), knowledge: clampN(b.knowledge, 45), applied: clampN(b.applied, 30) };
+  s.balance = { trivia: clampN(b.trivia, 35), knowledge: clampN(b.knowledge, 40), applied: clampN(b.applied, 25) };
   if (s.balance.trivia + s.balance.knowledge + s.balance.applied === 0) s.balance = { ...DEFAULT_SETTINGS.balance };
   s.restrictFilms = !!s.restrictFilms;
   s.studiedFilms = Array.isArray(s.studiedFilms) ? s.studiedFilms.map(String) : [];

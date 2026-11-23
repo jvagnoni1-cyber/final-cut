@@ -844,6 +844,101 @@ LIE('y12a', 'narrative', 3, 'In Memento, the black-and-white scenes run backward
 SOUND('y12g', 'sound', 'knowledge', 2, 'static', 'A screeching, distorted electric guitar', 'In Fury Road, the Doof Warrior\'s guitar is played by a character on a truck in the chase. This makes it…', ['Diegetic music', 'Non-diegetic score', 'Room tone', 'ADR'], 'Characters can hear it — it exists in the story world.');
 SORT('y12a', 3, ['Wes Anderson', 'George Miller (Fury Road)'], { title: 'THE GRAND FURY HOTEL', tagline: 'Check in. Never check out.', palette: 'art' }, ['Symmetrical, flat compositions', 'Pastel pink colour palette', 'Miniature models and storybook framing'], ['Relentless high-speed chase', 'Desert orange and teal night colour', 'Real vehicles and practical stunts'], 'Two very different auteur aesthetics from the Year 12 films.');
 
+// ═══════════════════════════════════════════════════════════════════════════
+// SEED v5 — general film & media knowledge ("pop-culture"): box office, awards,
+// firsts, franchises, games, TV and music. These carry forward into every later
+// year (a Year 9 question can appear in a Year 12 game). Records are dated where they can change.
+// ═══════════════════════════════════════════════════════════════════════════
+const P = (level, diff, prompt, choices, explanation, extra) => M(level, 'pop-culture', 'trivia', diff, prompt, choices, explanation, extra);
+
+// ── box office & records ──
+P('y9', 1, 'As of 2024, which film was the highest-grossing film of all time worldwide (not adjusted for inflation)?', ['Avatar (2009)', 'Titanic (1997)', 'Frozen (2013)', 'Jurassic Park (1993)'], 'Avatar earned about US$2.9 billion, helped by re-releases.');
+P('y9', 1, 'Which director made both Titanic (1997) and Avatar (2009)?', ['James Cameron', 'Steven Spielberg', 'Peter Jackson', 'George Lucas'], 'Cameron has directed three of the highest-grossing films ever.');
+P('y10', 2, 'Which film was the first ever to earn more than US$1 billion at the worldwide box office?', ['Titanic (1997)', 'Star Wars (1977)', 'Jaws (1975)', 'The Lion King (1994)'], 'Titanic crossed the billion-dollar mark in 1998.');
+P('y10', 2, 'Which Marvel film briefly overtook Avatar as the highest-grossing film of all time in 2019?', ['Avengers: Endgame', 'Iron Man', 'Black Panther', 'Spider-Man: No Way Home'], 'Avatar took the record back after a 2021 re-release in China.');
+P('y11g', 3, 'Adjusted for inflation, which 1939 film is usually ranked the highest-grossing of all time?', ['Gone with the Wind', 'The Wizard of Oz', 'Snow White and the Seven Dwarfs', 'Casablanca'], 'Raw totals favour modern films because ticket prices keep rising.');
+P('y9', 1, 'As of 2024, which is the highest-grossing film franchise of all time?', ['The Marvel Cinematic Universe', 'Harry Potter', 'The Fast & Furious films', 'Shrek'], 'The MCU has earned more than US$29 billion across its films.');
+P('y9', 1, 'Which is usually named the highest-grossing MEDIA franchise of all time, counting games, cards, toys and films together?', ['Pokémon', 'Star Wars', 'Barbie', 'Minecraft'], 'Merchandise, not movies, makes up most of Pokémon\'s earnings.');
+P('y9', 1, 'Which 2023 film was the highest-grossing film of that year worldwide?', ['Barbie', 'Oppenheimer', 'Avatar: The Way of Water', 'Wonka'], 'Greta Gerwig\'s Barbie earned over US$1.4 billion.');
+P('y9', 1, 'Barbie and which other film were released on the same day in 2023, starting the "Barbenheimer" trend?', ['Oppenheimer', 'Wonka', 'Napoleon', 'Dune'], 'Audiences made a double feature of two very different films.');
+P('y10', 2, 'Which 2010 film was the first animated film to earn US$1 billion worldwide?', ['Toy Story 3', 'Shrek 2', 'Frozen', 'Up'], 'Frozen (2013) passed the billion-dollar mark three years later.');
+P('y10', 2, 'Which 2024 Pixar sequel earned around US$1.7 billion worldwide?', ['Inside Out 2', 'Toy Story 4', 'Incredibles 2', 'Finding Dory'], 'It was the highest-grossing film of 2024.');
+P('y11g', 3, 'As of 2024, which director\'s films had earned the most at the box office overall?', ['Steven Spielberg', 'Alfred Hitchcock', 'Greta Gerwig', 'Wes Anderson'], 'From Jaws to Jurassic Park, Spielberg\'s films have earned over US$10 billion.');
+P('y10', 2, 'Which country produces the most feature films each year?', ['India', 'The USA', 'Australia', 'France'], 'India\'s industries — including Hindi-language "Bollywood" — release well over a thousand films a year.');
+
+// ── awards ──
+P('y9', 1, 'Which of these films won a record-equalling 11 Academy Awards?', ['Titanic (1997)', 'Avatar (2009)', 'Star Wars (1977)', 'Jaws (1975)'], 'Ben-Hur (1959) and The Return of the King (2003) also won 11.');
+P('y10', 2, 'The Lord of the Rings: The Return of the King (2003) won all 11 Oscars it was nominated for. Where was the trilogy filmed?', ['New Zealand', 'Scotland', 'Canada', 'Iceland'], 'Peter Jackson made the trilogy in his home country.');
+P('y10', 2, 'Who has won more Academy Awards than any other individual?', ['Walt Disney', 'Steven Spielberg', 'Meryl Streep', 'James Cameron'], 'Disney won 22 competitive Oscars, plus several honorary awards.');
+P('y10', 2, 'Which actor has received the most Oscar nominations?', ['Meryl Streep', 'Tom Hanks', 'Leonardo DiCaprio', 'Nicole Kidman'], 'Streep has 21 acting nominations.');
+P('y11g', 3, 'Which actor holds the record for the most acting Oscars, with four wins?', ['Katharine Hepburn', 'Meryl Streep', 'Daniel Day-Lewis', 'Jack Nicholson'], 'Hepburn won Best Actress four times between 1934 and 1982.');
+P('y10', 2, 'In what year were the first Academy Awards held?', ['1929', '1945', '1910', '1962'], 'The first Best Picture winner was the war film Wings.');
+P('y9', 1, 'Which Australian actor won an Oscar for playing the Joker in The Dark Knight (2008)?', ['Heath Ledger', 'Hugh Jackman', 'Chris Hemsworth', 'Russell Crowe'], 'Ledger\'s award was presented after his death.');
+P('y10', 2, 'At the 2017 Oscars, La La Land was announced as Best Picture by mistake. Which film had actually won?', ['Moonlight', 'Hidden Figures', 'Arrival', 'Lion'], 'The presenters had been handed the wrong envelope.');
+P('y10', 2, 'Which film won Best Picture at the 2024 Oscars?', ['Oppenheimer', 'Barbie', 'Poor Things', 'Killers of the Flower Moon'], 'It won seven Oscars, including Best Director for Christopher Nolan.');
+P('y10', 2, 'Which film won Best Picture at the 2023 Oscars, along with six other awards?', ['Everything Everywhere All at Once', 'Top Gun: Maverick', 'Avatar: The Way of Water', 'Elvis'], 'Michelle Yeoh became the first Asian woman to win Best Actress.');
+P('y10', 2, 'Shrek (2001) won the very first Oscar ever given for…', ['Best Animated Feature', 'Best Visual Effects', 'Best Original Song', 'Best Picture'], 'The Animated Feature category began that year.');
+P('y11g', 2, 'What are Australia\'s main film and television industry awards called?', ['The AACTA Awards', 'The Golden Globes', 'The BAFTAs', 'The Emmys'], 'They are run by the Australian Academy of Cinema and Television Arts.');
+P('y11g', 3, 'The top prize at the Venice Film Festival is the…', ['Golden Lion', 'Palme d\'Or', 'Golden Bear', 'Golden Globe'], 'Cannes awards the Palme d\'Or; Berlin awards the Golden Bear.');
+
+// ── firsts & history ──
+P('y9', 1, 'Roundhay Garden Scene, the oldest surviving motion picture, was filmed in…', ['1888', '1927', '1955', '1901'], 'It lasts about two seconds and was filmed in Leeds, England, by Louis Le Prince.');
+P('y10', 2, 'The Story of the Kelly Gang (1906), often called the world\'s first feature-length narrative film, was made in…', ['Australia', 'France', 'The USA', 'England'], 'Only fragments survive; it is listed on UNESCO\'s Memory of the World register.');
+P('y9', 1, 'What was Disney\'s first full-length animated feature film?', ['Snow White and the Seven Dwarfs (1937)', 'Cinderella (1950)', 'Pinocchio (1940)', 'Bambi (1942)'], 'Critics called it "Disney\'s Folly" — until it became a huge hit.');
+P('y9', 1, 'Mickey Mouse became famous in Steamboat Willie (1928). What was new about it?', ['It was a cartoon with synchronised sound', 'It was the first colour film', 'It was filmed in 3D', 'It was made with computers'], 'Sound gave Mickey whistles, music and effects.');
+P('y10', 2, 'Which 1935 film was the first feature made entirely in full three-strip Technicolor?', ['Becky Sharp', 'The Wizard of Oz', 'Gone with the Wind', 'Snow White and the Seven Dwarfs'], 'Earlier films sometimes had hand-coloured or two-colour sequences.');
+P('y9', 1, 'In which year were both The Wizard of Oz and Gone with the Wind released?', ['1939', '1925', '1950', '1966'], '1939 is often called Hollywood\'s greatest year.');
+P('y9', 1, 'The Hollywood sign originally read…', ['"Hollywoodland"', '"Hollywood Studios"', '"Movieland"', '"Los Angeles"'], 'It was built in 1923 to advertise a housing estate.');
+P('y10', 2, 'Thomas Edison\'s company developed the Kinetoscope in the 1890s. What was it?', ['A machine for watching short films one person at a time through a peephole', 'The first television set', 'A camera for colour photos', 'A cinema projector for big audiences'], 'Projection to an audience came soon after, with the Lumière brothers.');
+P('y11g', 3, 'The oldest surviving photograph taken with a camera, View from the Window at Le Gras, dates from around…', ['1826', '1900', '1750', '1865'], 'Nicéphore Niépce\'s exposure took hours, or possibly days.');
+P('y9', 1, 'What was the first James Bond film?', ['Dr. No (1962)', 'Goldfinger (1964)', 'Casino Royale (2006)', 'Skyfall (2012)'], 'Sean Connery played Bond in the first six official films.');
+P('y9', 1, 'What was the first film in the Marvel Cinematic Universe?', ['Iron Man (2008)', 'The Avengers (2012)', 'Spider-Man (2002)', 'Captain America (2011)'], 'Robert Downey Jr. played Tony Stark.');
+P('y9', 1, 'How many films are in the main Harry Potter series?', ['Eight', 'Seven', 'Five', 'Ten'], 'The final book was split into two films.');
+P('y10', 2, 'Jurassic Park (1993) was a landmark film because…', ['Its computer-generated dinosaurs showed what CGI could do', 'It was the first film with sound', 'It was the first colour film', 'It had no special effects'], 'Practical animatronics and CGI were combined.');
+P('y10', 2, 'Gollum in The Lord of the Rings was created using motion capture of which actor?', ['Andy Serkis', 'Elijah Wood', 'Ian McKellen', 'Viggo Mortensen'], 'Performance capture records an actor\'s movement and expressions.');
+P('y11g', 3, 'Peter Jackson\'s The Hobbit films were shown in some cinemas at 48 frames per second instead of the usual…', ['24', '12', '60', '100'], 'High frame rates look smoother — and some viewers found them too real.');
+P('y10', 2, 'IMAX, the giant-screen cinema format, was developed in which country?', ['Canada', 'Japan', 'Australia', 'Germany'], 'IMAX began in the late 1960s.');
+P('y10', 2, 'Which company owns Marvel Studios, Pixar and Lucasfilm (Star Wars)?', ['Disney', 'Warner Bros.', 'Netflix', 'Sony'], 'Disney bought Pixar (2006), Marvel (2009) and Lucasfilm (2012).');
+P('y9', 1, 'Which Disney film features the Oscar-winning song "Let It Go"?', ['Frozen', 'Moana', 'Tangled', 'Encanto'], 'Frozen (2013) became a global phenomenon.');
+P('y9', 1, 'Which Australian actor played Barbie in Barbie (2023) and was also a producer of the film?', ['Margot Robbie', 'Nicole Kidman', 'Cate Blanchett', 'Rose Byrne'], 'Her company LuckyChap produced the film.');
+P('y9', 1, 'Which Australian actor plays Thor in the Marvel films?', ['Chris Hemsworth', 'Hugh Jackman', 'Liam Hemsworth', 'Jacob Elordi'], 'He first played Thor in 2011.');
+P('y9', 1, 'Which Australian actor played Wolverine in the X-Men films?', ['Hugh Jackman', 'Chris Hemsworth', 'Eric Bana', 'Russell Crowe'], 'Jackman played the role for more than 20 years.');
+
+// ── TV, games, music, internet ──
+P('y10', 2, 'Regular television broadcasting began in Australia in which year?', ['1956', '1975', '1932', '1990'], 'It launched in Sydney, just before the Melbourne Olympics.');
+P('y10', 2, 'Full-time colour television arrived in Australia in which year?', ['1975', '1956', '1988', '1966'], 'Black-and-white sets were common for almost 20 years.');
+P('y9', 1, 'Which TV series is the longest-running American scripted prime-time show?', ['The Simpsons', 'Friends', 'Seinfeld', 'Stranger Things'], 'It has been running since 1989.');
+P('y9', 1, 'Before streaming, Netflix\'s original business was…', ['Renting DVDs by mail', 'Selling TVs', 'Running cinemas', 'Making video games'], 'Netflix was founded in 1997 and began streaming in 2007.');
+P('y9', 1, 'Which company owns YouTube?', ['Google', 'Meta', 'Apple', 'Microsoft'], 'Google bought YouTube in 2006.');
+P('y9', 1, 'Which company owns Instagram and Facebook?', ['Meta', 'Google', 'Amazon', 'TikTok'], 'Facebook\'s parent company renamed itself Meta in 2021.');
+P('y9', 1, 'As of 2024, which YouTube channel had the most subscribers?', ['MrBeast', 'PewDiePie', 'Cocomelon', 'T-Series'], 'MrBeast passed T-Series in mid-2024.');
+P('y9', 1, 'As of 2024, which person had the most followers on Instagram?', ['Cristiano Ronaldo', 'Taylor Swift', 'Lionel Messi', 'Kylie Jenner'], 'Celebrity reach is a form of media power.');
+P('y9', 1, 'Which is the best-selling video game of all time?', ['Minecraft', 'Tetris', 'Fortnite', 'Super Mario Bros.'], 'Minecraft has sold more than 300 million copies.');
+P('y9', 1, 'Which is the best-selling video game franchise of all time?', ['Mario', 'Pokémon', 'Call of Duty', 'Grand Theft Auto'], 'Mario has appeared in hundreds of games since 1981.');
+P('y10', 2, 'Mario\'s first appearance was in which 1981 arcade game, where he was called "Jumpman"?', ['Donkey Kong', 'Pac-Man', 'Space Invaders', 'Tetris'], 'He became Mario in later games.');
+P('y10', 2, 'As of 2024, which was the best-selling video game console of all time?', ['PlayStation 2', 'Xbox 360', 'Nintendo Wii', 'Sega Mega Drive'], 'The PS2 sold more than 155 million units.');
+P('y9', 1, 'The Pokémon games began in which country?', ['Japan', 'The USA', 'South Korea', 'Australia'], 'The first games were released in 1996.');
+P('y10', 2, 'Tetris was created in 1984 by Alexey Pajitnov in…', ['The Soviet Union', 'Japan', 'The USA', 'Finland'], 'It spread worldwide on the Nintendo Game Boy.');
+P('y9', 1, 'Which company makes Fortnite?', ['Epic Games', 'Nintendo', 'Mojang', 'Valve'], 'Fortnite\'s free-to-play model earns money from in-game purchases.');
+P('y9', 1, 'Which company bought Minecraft\'s maker, Mojang, in 2014?', ['Microsoft', 'Sony', 'Google', 'Nintendo'], 'Media ownership often concentrates in a few large companies.');
+P('y9', 1, 'Which band is usually named the best-selling music act of all time?', ['The Beatles', 'ABBA', 'Queen', 'One Direction'], 'Estimates of their sales run well past 500 million records.');
+P('y9', 1, 'Which album is usually named the best-selling album of all time?', ['Thriller by Michael Jackson', 'Abbey Road by The Beatles', '1989 by Taylor Swift', 'Back in Black by AC/DC'], 'Its music video for "Thriller" also changed music videos forever.');
+P('y9', 1, 'In which country was Spotify founded?', ['Sweden', 'The USA', 'Australia', 'Japan'], 'It launched in 2008.');
+P('y9', 1, 'In which year was the first iPhone released?', ['2007', '1999', '2012', '2003'], 'Smartphones changed how audiences make and watch media.');
+P('y9', 1, 'In which year did Facebook launch?', ['2004', '1995', '2012', '2009'], 'It started for university students before opening to everyone.');
+P('y10', 2, 'As of 2024, which was Netflix\'s most-watched series ever?', ['Squid Game (season 1)', 'Stranger Things', 'The Crown', 'Bridgerton'], 'A Korean-language series topping the list shows global streaming in action.');
+P('y9', 1, 'Which fantasy series was based on George R.R. Martin\'s books?', ['Game of Thrones', 'The Witcher', 'Stranger Things', 'The Mandalorian'], 'It became one of the most-watched TV series of the 2010s.');
+P('y10', 2, '"Nollywood" is the nickname of the film industry of which country?', ['Nigeria', 'New Zealand', 'Norway', 'The Netherlands'], 'Nollywood is one of the world\'s most prolific film industries.');
+P('y10', 2, 'Alfred Hitchcock was famously nicknamed…', ['The Master of Suspense', 'The King of Comedy', 'The Wizard of Oz', 'The Godfather of Gore'], 'Psycho and Vertigo are among his best-known films.');
+
+MULTI('y9', 'pop-culture', 1, 'Select ALL films that have earned more than US$2 billion worldwide (as of 2024)', ['Avatar', 'Avengers: Endgame', 'Titanic'], ['Jaws', 'Toy Story', 'The Wizard of Oz'], 'Only a handful of films have ever crossed US$2 billion.');
+MULTI('y9', 'pop-culture', 1, 'Select ALL companies owned by Disney', ['Pixar', 'Marvel Studios', 'Lucasfilm'], ['Netflix', 'DreamWorks Animation', 'Nintendo'], 'DreamWorks Animation belongs to Universal (Comcast).');
+MULTI('y10', 'pop-culture', 2, 'Select ALL films that won 11 Academy Awards', ['Titanic', 'Ben-Hur', 'The Return of the King'], ['Avatar', 'Star Wars', 'Barbie'], 'Eleven is the record for one film.');
+MULTI('y10', 'pop-culture', 2, 'Select ALL video games created in JAPAN', ['Pokémon', 'Super Mario Bros.', 'The Legend of Zelda'], ['Minecraft', 'Fortnite', 'Tetris'], 'Minecraft is Swedish, Fortnite American, Tetris Soviet.');
+LIE('y9', 'pop-culture', 1, 'Avatar was the first film to earn US$1 billion.', 'Titanic was the first film to earn US$1 billion.', 'James Cameron directed both Titanic and Avatar.', 'Titanic got there first, in 1998.');
+LIE('y10', 'pop-culture', 2, 'The first Academy Awards were held in 1962.', 'The first Academy Awards were held in 1929.', 'Walt Disney won more Oscars than any other individual.', 'The Oscars began in 1929.');
+LIE('y9', 'pop-culture', 1, 'Snow White and the Seven Dwarfs was made by Pixar.', 'Snow White was Disney\'s first full-length animated feature.', 'Toy Story was Pixar\'s first feature film.', 'Snow White (1937) was made by Disney, decades before Pixar existed.');
+
 // A question about a studied film never appears before the year that film is taught.
 {
   const firstYear = new Map([[SIN, 10], [WHIP, 10], [SPVW, 10], [PAR, 11], [TIA, 11], [WWDITS, 11], [SOC, 11], [BABY, 11], [GBH, 12], [FURY, 12], [MEM, 12], [GOOD, 12]]);
@@ -853,7 +948,7 @@ SORT('y12a', 3, ['Wes Anderson', 'George Miller (Fury Road)'], { title: 'THE GRA
     if (y && yr(q.level) < y) q.level = y === 12 ? (q.level.endsWith('a') ? 'y12a' : 'y12g') : y === 11 ? (q.level.endsWith('a') ? 'y11a' : 'y11g') : 'y10';
   }
 }
-export const SEED_VERSION = 4;
+export const SEED_VERSION = 5;
 // Films the class studies, by the year they are first taught (later years include earlier ones).
 export const STUDIED_FILMS = { 10: [SIN, WHIP, SPVW], 11: [PAR, TIA, WWDITS, SOC, BABY], 12: [GBH, FURY, MEM, GOOD] };
 export default items;
