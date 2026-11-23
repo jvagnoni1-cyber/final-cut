@@ -7,6 +7,16 @@ A cinematic, real-time multiplayer survival-trivia party game for Australian sec
 - **Teacher control booth**: `/host/`
 - **Question bank editor**: `/editor/`
 
+## Get your own copy (free, about 5 minutes)
+
+[![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/jvagnoni1-cyber/final-cut)
+
+1. Click the button and sign in to Render with a GitHub account.
+2. Type a **teacher PIN** when asked, then click **Apply**.
+3. When it says **Live**, open `your-link/host` to run a game. Students go to `your-link`.
+
+Free sites sleep after 15 minutes unused and take about a minute to wake, so open it a few minutes before class.
+
 ## Quick start
 
 ```bash
