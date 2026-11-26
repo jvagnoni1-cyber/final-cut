@@ -51,7 +51,9 @@ function joinScreen(err = '') {
   app.append(h('h1', { class: 'brand' }, 'FINAL CUT'), h('p', { class: 'sub' }, 'The last screening. Survive it.'), form);
 }
 
-async function join(info = {}) {
+let lastInfo = {};
+async function join(info = lastInfo) {
+  if (info.name) lastInfo = { name: info.name, avatar: info.avatar, color: info.color };
   if (!net) {
     net = connect({ onState, onStatus });
     net.socket.on('kicked', ({ reason }) => { localStorage.removeItem(tokKey(code)); me = null; S = null; joinScreen(reason); });

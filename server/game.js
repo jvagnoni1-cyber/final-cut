@@ -135,6 +135,8 @@ export class Game {
 
   // ───────────── start & plan ─────────────
   start() {
+    // Students who left the lobby before the start don't keep a seat (or show up as absent all game).
+    for (const [id, p] of this.room.players) if (!p.isBot && !p.connected) this.room.players.delete(id);
     const st = this.settings;
     const rounds = { short: 3, standard: 5, extended: 7 }[st.mode] || 5;
     const games = Object.keys(MINIGAMES).filter((g) => !st.disabledMinigames.includes(g));

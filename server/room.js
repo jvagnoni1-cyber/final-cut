@@ -69,9 +69,14 @@ export class Room {
   addPlayer({ name, avatar, color }) {
     const clean = cleanName(name);
     if (!clean) return { error: 'Please choose a different name.' };
-    const active = [...this.players.values()].filter((p) => !p.removed);
-    if (active.length >= this.settings.maxPlayers) return { error: 'This screening is full.' };
     const phase = this.game.s.phase;
+    let active = [...this.players.values()].filter((p) => !p.removed);
+    if (active.length >= this.settings.maxPlayers && phase === 'LOBBY') {
+      // In the lobby, a seat held by someone who has dropped off is freed for a new arrival.
+      const gone = active.filter((p) => !p.connected && !p.isBot).sort((a, b) => a.joinedAt - b.joinedAt)[0];
+      if (gone) { this.players.delete(gone.id); active = active.filter((p) => p !== gone); }
+    }
+    if (active.length >= this.settings.maxPlayers) return { error: 'This screening is full.' };
     if (phase !== 'LOBBY' && !this.settings.allowLateJoin) return { error: 'The film has already started. Ask your teacher to allow late entry.' };
     let unique = clean;
     for (let i = 2; active.some((p) => p.name.toLowerCase() === unique.toLowerCase()); i++) unique = `${clean.slice(0, 12)} ${i}`;

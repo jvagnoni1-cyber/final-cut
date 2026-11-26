@@ -29,7 +29,7 @@ function pinGate() {
   const inp = h('input', { type: 'password', placeholder: 'Teacher PIN', 'aria-label': 'Teacher PIN' });
   main.append(h('section', { class: 'box', style: { maxWidth: '420px', margin: '40px auto' } }, h('h2', {}, 'TEACHER PIN'), inp, ' ', h('button', { class: 'b gold', onclick: async () => {
     const ok = await fetch('/api/pin', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ pin: inp.value }) }).then((r) => r.json());
-    if (!ok.ok) return toast('Incorrect PIN');
+    if (!ok.ok) return toast(ok.error || 'Incorrect PIN');
     pin = inp.value; try { localStorage.setItem('fc:pin', pin); } catch { /* private window: ask again next time */ } room ? rejoin() : setup();
   } }, 'Unlock')));
 }
@@ -92,7 +92,16 @@ function setup() {
 
 // ───────── live control ─────────
 let liveBuilt = false;
+let botCount = 8, pointerDown = false;
+addEventListener('pointerdown', () => { pointerDown = true; }, true);
+addEventListener('pointerup', () => { setTimeout(() => { pointerDown = false; }); }, true);
 function live() {
+  // Don't wipe what the teacher is typing/dragging; redraw once they leave the field.
+  const a = document.activeElement;
+  if (a && main.contains(a) && (a.tagName === 'SELECT' || (a.tagName === 'INPUT' && !['checkbox', 'button'].includes(a.type)))) {
+    if (!a.dataset.deferred) { a.dataset.deferred = '1'; a.addEventListener('blur', () => (pointerDown ? addEventListener('pointerup', () => setTimeout(live, 30), { once: true }) : setTimeout(live)), { once: true }); }
+    return;
+  }
   if (!S || !room) return;
   const projector = `/display/?room=${S.code}#host=${encodeURIComponent(room.hostToken)}`;
   const joinUrl = S.joinUrl || `${location.origin}/?room=${S.code}`;
@@ -153,7 +162,7 @@ function live() {
     S.players.length ? h('table', { class: 'players' }, tbody) : h('p', { class: 'hint' }, 'Nobody yet. Put the projector on screen and have students scan the QR code.')));
 
   // test mode + live settings
-  const n = h('input', { type: 'number', value: 8, min: 1, max: 39, style: { width: '70px' } });
+  const n = h('input', { type: 'number', value: botCount, min: 1, max: 39, style: { width: '70px' }, oninput: (e) => { botCount = e.target.value; } });
   grid.append(h('section', { class: 'box' }, h('h2', {}, 'TEST GAME'), h('p', { class: 'hint' }, 'Add simulated players to rehearse a full game on your own. They answer with varied skill.'),
     h('div', { class: 'controls' }, n, h('button', { class: 'b', onclick: async () => { const r = await act('bots', { count: Number(n.value) }); if (r?.added != null) toast(`${r.added} bots joined`); } }, 'Add bots'), h('button', { class: 'b ghost', onclick: () => act('removeBots') }, 'Remove bots'))));
 
