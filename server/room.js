@@ -160,7 +160,7 @@ export class Room {
     const s = g.s;
     const span = Math.max(200, s.durationMs * 0.75);
     const later = (fn, frac) => {
-      const t = setTimeout(() => { this.botTimers.delete(t); if (g.s.phaseId === s.phaseId) fn(); }, Math.max(20, span * frac));
+      const t = setTimeout(() => { this.botTimers.delete(t); try { if (g.s.phaseId === s.phaseId) fn(); } catch (e) { console.error('[bot]', e); } }, Math.max(20, span * frac));
       this.botTimers.add(t);
     };
     const rng = this.botRng;
@@ -197,7 +197,7 @@ export class Room {
       return;
     }
     if (this.flushTimer) return;
-    this.flushTimer = setTimeout(() => { this.flushTimer = null; this.broadcast(); }, 60);
+    this.flushTimer = setTimeout(() => { this.flushTimer = null; try { this.broadcast(); } catch (e) { console.error('[broadcast]', e); } }, 60);
   }
   base() {
     const s = this.game.s;

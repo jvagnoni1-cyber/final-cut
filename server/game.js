@@ -82,7 +82,14 @@ export class Game {
     this.timer = null;
     if (this.s.paused || this.s.endsAt == null) return;
     const id = this.s.phaseId;
-    this.timer = setTimeout(() => { if (this.s.phaseId === id) this.advance(); }, Math.max(0, this.s.endsAt - this.now()));
+    this.timer = setTimeout(() => {
+      if (this.s.phaseId !== id) return;
+      try { this.advance(); } catch (e) {
+        // Never let one bad question or minigame freeze or crash a live class: log it and move on.
+        console.error('[game advance]', e);
+        try { if (this.s.phaseId === id && !['LOBBY', 'WINNER'].includes(this.s.phase)) { this.s.endsAt = this.now() + 2000; this.schedule(); } } catch { /* give up quietly */ }
+      }
+    }, Math.max(0, this.s.endsAt - this.now()));
   }
   /** Shorten the current phase (everyone answered). */
   hurry(ms = 1200) {

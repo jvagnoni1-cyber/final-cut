@@ -375,3 +375,31 @@ test('studied films carry forward: each year includes earlier years\' films, nev
   for (const f of y11) assert.ok(y12.has(f), `Year 12 includes ${f}`);
   assert.equal(y12.size, 12, 'all twelve studied films reach Year 12');
 });
+
+test('malformed socket messages never crash the server', { timeout: 60000 }, async () => {
+  const srv = await boot();
+  let crashed = null;
+  const onCrash = (e) => { crashed = e; };
+  process.on('uncaughtException', onCrash);
+  const s = io(srv.url, { transports: ['websocket'], forceNew: true });
+  await new Promise((r) => s.once('connect', r));
+  const events = ['time', 'host:create', 'host:join', 'host:action', 'display:join', 'player:join', 'player:answer', 'player:challenge', 'player:director', 'player:emote', 'player:leave'];
+  for (const ev of events) for (const junk of [null, 0, 'x', [], [null], true, { choices: 'x' }]) s.emit(ev, junk, () => {});
+  await new Promise((r) => setTimeout(r, 400));
+  process.off('uncaughtException', onCrash);
+  assert.equal(crashed, null, crashed && crashed.stack);
+  assert.equal((await fetch(srv.url + '/healthz').then((r) => r.json())).ok, true);
+  s.close(); await srv.close();
+});
+
+test('teacher PIN guessing is throttled, but the right PIN works after a short wait', { timeout: 60000 }, async () => {
+  const srv = await boot({ teacherPin: '4821' });
+  const tryPin = (pin) => fetch(srv.url + '/api/pin', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ pin }) }).then((r) => r.json());
+  for (let i = 0; i < 5; i++) assert.equal((await tryPin('0000')).ok, false);
+  const throttled = await tryPin('4821');
+  assert.equal(throttled.ok, false, 'correct PIN refused while throttled');
+  assert.match(throttled.error, /wait/i);
+  await new Promise((r) => setTimeout(r, 3100));
+  assert.equal((await tryPin('4821')).ok, true, 'correct PIN accepted after the wait');
+  await srv.close();
+});

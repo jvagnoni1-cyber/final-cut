@@ -8,6 +8,7 @@ import { fileURLToPath } from 'node:url';
 import express from 'express';
 import { Server } from 'socket.io';
 import QRCode from 'qrcode';
+import crypto from 'node:crypto';
 import { QuestionBank, LEVELS, TYPES, TOPICS, CATEGORIES, toCSV, fromCSV, validateOne } from './bank.js';
 import { Room, sanitiseSettings, AVATARS, COLORS, EMOTES, DEFAULT_SETTINGS } from './room.js';
 import { MINIGAME_LIST } from './minigames/index.js';
@@ -23,6 +24,29 @@ export function createServer({ port = 0, dataDir = path.join(ROOT, 'data'), teac
   const rooms = new Map();
   const log = (...a) => { if (!quiet) console.log(...a); };
 
+  // ── Teacher PIN checking, with brute-force protection ──
+  // A whole school usually shares ONE public IP address, so we never lock an address out
+  // (a student mashing guesses would lock the teacher out too). Instead, after 5 wrong
+  // guesses an address may only try once every 3 seconds: the real PIN still works,
+  // but guessing thousands of PINs becomes impractically slow.
+  const pinFails = new Map(); // ip -> { n, last }
+  const sameText = (a, b) => {
+    const x = Buffer.from(String(a ?? '')), y = Buffer.from(String(b ?? ''));
+    return x.length === y.length && crypto.timingSafeEqual(x, y);
+  };
+  /** 'ok' | 'wrong' | 'slow' */
+  function checkPin(ip, pin) {
+    if (!teacherPin) return 'ok';
+    const now = Date.now();
+    const f = pinFails.get(ip);
+    if (f && f.n >= 5 && now - f.last < 3000) return 'slow';
+    if (sameText(pin, teacherPin)) { pinFails.delete(ip); return 'ok'; }
+    pinFails.set(ip, { n: (f && now - f.last < 3600e3 ? f.n : 0) + 1, last: now });
+    if (pinFails.size > 10000) pinFails.clear();
+    return 'wrong';
+  }
+  const PIN_MSG = { wrong: 'Incorrect teacher PIN.', slow: 'Too many attempts — wait a few seconds and try again.' };
+
   // HTTPS if certs are provided (most hosts terminate TLS for you instead).
   let server;
   if (process.env.SSL_KEY && process.env.SSL_CERT) {
@@ -31,6 +55,7 @@ export function createServer({ port = 0, dataDir = path.join(ROOT, 'data'), teac
   const io = new Server(server, { pingInterval: 10000, pingTimeout: 8000, maxHttpBufferSize: 1e6, cors: { origin: false } });
 
   app.disable('x-powered-by');
+  app.set('trust proxy', 1); // behind Render's / any host's HTTPS proxy: req.ip is the real client
   app.use((req, res, next) => {
     res.setHeader('X-Content-Type-Options', 'nosniff');
     res.setHeader('Referrer-Policy', 'no-referrer');
@@ -56,9 +81,9 @@ export function createServer({ port = 0, dataDir = path.join(ROOT, 'data'), teac
 
   // ── teacher-only question bank API ──
   const teacher = (req, res, next) => {
-    if (!teacherPin) return next();
-    if (req.headers['x-teacher-pin'] === teacherPin) return next();
-    res.status(401).json({ error: 'Teacher PIN required' });
+    const r = checkPin(req.ip, req.headers['x-teacher-pin']);
+    if (r === 'ok') return next();
+    res.status(r === 'slow' ? 429 : 401).json({ error: r === 'slow' ? PIN_MSG.slow : 'Teacher PIN required' });
   };
   app.get('/api/questions', teacher, (_req, res) => res.json(bank.questions));
   app.post('/api/questions', teacher, (req, res) => {
@@ -91,7 +116,7 @@ export function createServer({ port = 0, dataDir = path.join(ROOT, 'data'), teac
   });
   app.get('/api/history', teacher, (_req, res) => res.json(bank.history));
   app.delete('/api/history', teacher, (_req, res) => { bank.clearHistory(); res.json({ ok: true }); });
-  app.post('/api/pin', (req, res) => res.json({ ok: !teacherPin || req.body?.pin === teacherPin }));
+  app.post('/api/pin', (req, res) => { const r = checkPin(req.ip, req.body?.pin); res.json({ ok: r === 'ok', error: r === 'ok' ? undefined : PIN_MSG[r] }); });
 
   // ── rooms ──
   function createRoom(settings, joinBase) {
@@ -131,11 +156,22 @@ export function createServer({ port = 0, dataDir = path.join(ROOT, 'data'), teac
     const ctx = { role: null, code: null, pid: null };
     const getRoom = () => rooms.get(ctx.code);
     const ack = (cb, v) => { if (typeof cb === 'function') cb(v); };
+    const ipOf = () => String(socket.handshake.headers['x-forwarded-for'] || socket.handshake.address || '').split(',')[0].trim();
+    // Guard every handler: a malformed message (null, a string, an array…) from any client
+    // must never throw — an uncaught exception would take the server down for every room.
+    const on = (ev, fn, { raw = false } = {}) => socket.on(ev, (data, cb) => {
+      const payload = raw ? data : data && typeof data === 'object' && !Array.isArray(data) ? data : {};
+      try { fn(payload, typeof cb === 'function' ? cb : undefined); } catch (e) {
+        console.error(`[socket ${ev}]`, e);
+        ack(cb, { error: 'Something went wrong. Try again.' });
+      }
+    });
 
-    socket.on('time', (t0, cb) => ack(cb, { t0, server: Date.now() }));
+    on('time', (t0, cb) => ack(cb, { t0: Number(t0) || 0, server: Date.now() }), { raw: true });
 
-    socket.on('host:create', ({ pin, settings } = {}, cb) => {
-      if (teacherPin && pin !== teacherPin) return ack(cb, { error: 'Incorrect teacher PIN.' });
+    on('host:create', ({ pin, settings } = {}, cb) => {
+      const pr = checkPin(ipOf(), pin);
+      if (pr !== 'ok') return ack(cb, { error: PIN_MSG[pr] });
       const origin = publicUrl || originOf(socket);
       const room = createRoom(settings, origin);
       Object.assign(ctx, { role: 'host', code: room.code });
@@ -143,7 +179,7 @@ export function createServer({ port = 0, dataDir = path.join(ROOT, 'data'), teac
       ack(cb, { code: room.code, hostToken: room.hostToken });
       room.dirty(true);
     });
-    socket.on('host:join', ({ code, hostToken } = {}, cb) => {
+    on('host:join', ({ code, hostToken } = {}, cb) => {
       const room = rooms.get(String(code || '').toUpperCase());
       if (!room || room.hostToken !== hostToken) return ack(cb, { error: 'Room not found or not yours.' });
       Object.assign(ctx, { role: 'host', code: room.code });
@@ -151,7 +187,7 @@ export function createServer({ port = 0, dataDir = path.join(ROOT, 'data'), teac
       ack(cb, { ok: true });
       socket.emit('state', room.hostState());
     });
-    socket.on('host:action', (msg = {}, cb) => {
+    on('host:action', (msg = {}, cb) => {
       const room = getRoom();
       if (ctx.role !== 'host' || !room) return ack(cb, { error: 'Not the host.' });
       const g = room.game;
@@ -194,7 +230,7 @@ export function createServer({ port = 0, dataDir = path.join(ROOT, 'data'), teac
       }
     });
 
-    socket.on('display:join', ({ code } = {}, cb) => {
+    on('display:join', ({ code } = {}, cb) => {
       const room = rooms.get(String(code || '').toUpperCase());
       if (!room) return ack(cb, { error: 'No screening with that code.' });
       Object.assign(ctx, { role: 'display', code: room.code });
@@ -204,7 +240,7 @@ export function createServer({ port = 0, dataDir = path.join(ROOT, 'data'), teac
       socket.emit('state', room.displayState());
     });
 
-    socket.on('player:join', ({ code, name, avatar, color, token: tok } = {}, cb) => {
+    on('player:join', ({ code, name, avatar, color, token: tok } = {}, cb) => {
       const room = rooms.get(String(code || '').toUpperCase().trim());
       if (!room) return ack(cb, { error: 'No screening with that code. Check the big screen.' });
       let p = tok ? [...room.players.values()].find((x) => x.token === tok) : null;
@@ -222,26 +258,26 @@ export function createServer({ port = 0, dataDir = path.join(ROOT, 'data'), teac
       ack(cb, { token: p.token, id: p.id, name: p.name, avatar: p.avatar, color: p.color, emotes: EMOTES });
       socket.emit('state', room.playerState(p.id));
     });
-    socket.on('player:answer', (data, cb) => {
+    on('player:answer', (data, cb) => {
       const room = getRoom();
       if (ctx.role !== 'player' || !room) return ack(cb, { ok: false });
       ack(cb, { ok: room.game.answer(ctx.pid, data) });
     });
-    socket.on('player:challenge', (data, cb) => {
+    on('player:challenge', (data, cb) => {
       const room = getRoom();
       if (ctx.role !== 'player' || !room) return ack(cb, { ok: false });
       ack(cb, { ok: room.game.challengeInput(ctx.pid, data) });
     });
-    socket.on('player:director', ({ key } = {}, cb) => {
+    on('player:director', ({ key } = {}, cb) => {
       const room = getRoom();
       if (ctx.role !== 'player' || !room) return ack(cb, { ok: false });
       ack(cb, { ok: room.game.directorChoose(ctx.pid, String(key)) });
     });
-    socket.on('player:emote', ({ emote } = {}) => {
+    on('player:emote', ({ emote } = {}) => {
       const room = getRoom();
       if (ctx.role === 'player' && room) room.emote(ctx.pid, emote);
     });
-    socket.on('player:leave', () => {
+    on('player:leave', () => {
       const room = getRoom();
       if (ctx.role === 'player' && room && room.game.s.phase === 'LOBBY') { room.players.delete(ctx.pid); room.dirty(true); }
     });
